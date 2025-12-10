@@ -164,6 +164,44 @@ These parameters are defined in the ArduPilot SiK/3DR radio documentation and ar
 
 Reference: ArduPilot “3DR Radio — Advanced Configuration and Technical Information” ([link](https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-3dr-radio-advanced-configuration-and-technical-information.rst)).
 
+## Using the AT Command Set
+
+The radios use a Hayes-style `AT` command set for configuration. Enter AT mode by typing `+++` with a 1s guard time of silence before and after. You should see `OK` when in command mode; use `ATO` to exit.
+
+Common commands:
+- `ATI` / `ATI2` / `ATI3` / `ATI4` / `ATI5` / `ATI6` / `ATI7` — show version, board, frequency, config, timing, RSSI
+- `ATSn?` — read parameter `n` (e.g., `ATS3?`)
+- `ATSn=X` — set parameter `n` (e.g., `ATS3=25`)
+- `ATZ` — reboot radio
+- `AT&W` — write current parameters to EEPROM
+- `AT&F` — factory reset
+- `AT&T=RSSI` / `AT&T=TDM` / `AT&T` — enable/disable debug reporting
+- Prefix with `RT` instead of `AT` to act on the remote radio when linked (e.g., `RTS3=25`).
+
+Example `ATI5` output:
+```
+S0: FORMAT=22
+S1: SERIAL_SPEED=57
+S2: AIR_SPEED=64
+S3: NETID=25
+S4: TXPOWER=20
+S5: ECC=1
+S6: MAVLINK=1
+S7: OPPRESEND=1
+S8: MIN_FREQ=915000
+S9: MAX_FREQ=928000
+S10: NUM_CHANNELS=50
+S11: DUTY_CYCLE=100
+S12: LBT_RSSI=0
+S13: MANCHESTER=0
+S14: RTSCTS=0
+S15: MAX_WINDOW=131
+```
+
+Typical workflow: set parameters (e.g., `ATS4=10`), then `AT&W`, then `ATZ`. Most parameters take effect after reboot; TXPOWER changes immediately but persists only after `AT&W`.
+
+Must-match settings for a link: firmware version, AIR_SPEED, MIN_FREQ, MAX_FREQ, NUM_CHANNELS, NETID, ECC, LBT_RSSI, MAX_WINDOW. Other settings can differ but are usually kept consistent. Source: [ArduPilot 3DR Radio Advanced Configuration](https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-3dr-radio-advanced-configuration-and-technical-information.rst).
+
 ## License
 
 This project is provided as-is for configuring 3DR radios.
