@@ -143,6 +143,27 @@ For OpenMV usage, the reference code is available in the `openmv-reference/` dir
 - Guard times of 1.2 seconds are used before and after sending `+++` to enter config mode
 - All settings are written to EEPROM and the radio reboots automatically after configuration
 
+## 3DR Radio Configuration Parameters (ArduPilot Wiki Reference)
+
+These parameters are defined in the ArduPilot SiK/3DR radio documentation and are useful when inspecting or tuning radios. Values are set via AT commands (e.g., `ATS3=5`), and the laptop script already applies the common defaults listed earlier.
+
+- **FORMAT**: Firmware format version (read-only identifier)
+- **SERIAL_SPEED**: Serial baud rate between host and radio
+- **AIR_SPEED**: Over-the-air data rate
+- **NETID**: Network ID separating different radio pairs
+- **TXPOWER**: RF transmit power level
+- **ECC**: Enable/disable forward error correction
+- **MAVLINK**: Enable/disable MAVLink framing
+- **OPPRESEND**: Opportunistic resend toggle
+- **MIN_FREQ / MAX_FREQ**: Frequency hop range limits
+- **NUM_CHANNELS**: Number of hopping channels
+- **DUTY_CYCLE**: Max percentage of time the radio may transmit
+- **LBT_RSSI**: Listen-Before-Talk RSSI threshold
+- **MANCHESTER**: Enable/disable Manchester encoding
+- **RTSCTS**: Hardware flow control toggle
+
+Reference: ArduPilot “3DR Radio — Advanced Configuration and Technical Information” ([link](https://github.com/ArduPilot/ardupilot_wiki/blob/master/common/source/docs/common-3dr-radio-advanced-configuration-and-technical-information.rst)).
+
 ## License
 
 This project is provided as-is for configuring 3DR radios.
